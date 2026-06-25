@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Three Guardians of Research — Meena's Euglena Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red-deep:#7B1113;
+    --red:#A51C1F;
+    --red-soft:#C5303A;
+    --red-tint:#FBEDED;
+    --grey-900:#1A1A1A;
+    --grey-700:#3D3D3D;
+    --grey-500:#6E6E6E;
+    --grey-300:#D6D6D6;
+    --grey-200:#E8E8E8;
+    --grey-100:#F2F2F2;
+    --grey-50:#F8F8F8;
+    --paper:#FFFFFF;
+    --gold:#9C6B1F;
+    --ink:#15110F;
+    --serif:"Times New Roman","Noto Serif Thai","Sarabun",Times,serif;
+    --serif-th:"Noto Serif Thai","Sarabun","Times New Roman",serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--serif);
+    color:var(--ink);
+    background:
+      linear-gradient(180deg,#F8F8F8 0%,#FFFFFF 600px) fixed,
+      #F8F8F8;
+    line-height:1.7;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  :lang(th),.th{font-family:var(--serif-th);}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Header / Hero ---------- */
+  header.hero{
+    background:
+      radial-gradient(ellipse at top right, #FBEDED 0%, transparent 60%),
+      linear-gradient(135deg,#7B1113 0%,#A51C1F 55%,#7B1113 100%);
+    color:#fff;
+    padding:64px 0 56px;
+    border-bottom:6px solid var(--red-deep);
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(0deg, rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:28px 28px;
+    pointer-events:none;
+    opacity:.6;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;}
+  .hero .eyebrow{
+    display:inline-block;
+    font-variant:small-caps;
+    letter-spacing:.22em;
+    font-size:14px;
+    padding:6px 14px;
+    border:1px solid rgba(255,255,255,.45);
+    border-radius:999px;
+    margin-bottom:18px;
+    color:#FFE9EA;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(34px,5vw,56px);
+    line-height:1.08;
+    margin:0 0 14px;
+    font-weight:700;
+    letter-spacing:.5px;
+  }
+  .hero h1 .accent{color:#FFD2B0;font-style:italic;}
+  .hero .subtitle{
+    font-size:18px;color:#FFE3E4;max-width:520px;margin:0 0 22px;
+  }
+  .hero .thai-sub{
+    font-family:var(--serif-th);color:#FFD9C2;font-size:16px;
+  }
+  .hero-meta{
+    display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;
+    border-top:1px solid rgba(255,255,255,.25);padding-top:20px;
+    font-size:14px;color:#FFE3E4;
+  }
+  .hero-meta b{color:#fff;display:block;font-size:15px;letter-spacing:.04em;}
+  .hero-art{display:flex;justify-content:center;align-items:center;}
+
+  /* ---------- Section frame ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--grey-200);}
+  .section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:32px;flex-wrap:wrap;}
+  .section-no{
+    font-family:var(--serif);font-style:italic;color:var(--red);
+    font-size:18px;letter-spacing:.18em;
+  }
+  .section-title{
+    font-size:34px;margin:0;font-weight:700;color:var(--grey-900);
+    line-height:1.15;
+  }
+  .section-title .th{font-family:var(--serif-th);font-size:24px;color:var(--grey-700);font-weight:600;display:block;margin-top:4px;}
+  .section-kicker{
+    flex:1 1 100%;color:var(--grey-700);font-size:17px;max-width:780px;
+  }
+
+  /* ---------- Story intro ---------- */
+  .story{
+    background:#fff;
+    border:1px solid var(--grey-200);
+    border-left:5px solid var(--red);
+    padding:28px 34px;
+    border-radius:4px;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+    font-size:18px;
+  }
+  .story p{margin:0 0 14px;}
+  .story p:last-child{margin:0;}
+  .drop{
+    float:left;font-family:var(--serif);font-size:62px;line-height:.85;
+    color:var(--red);padding:6px 12px 0 0;font-weight:700;font-style:italic;
+  }
+
+  /* ---------- Guardians cards ---------- */
+  .guardians{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px;
+  }
+  .guardian{
+    background:#fff;border:1px solid var(--grey-200);border-radius:6px;
+    padding:0 0 22px;overflow:hidden;position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .guardian:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(123,17,19,.4);}
+  .guardian .ribbon{
+    background:linear-gradient(135deg,var(--red-deep),var(--red));
+    color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;
+  }
+  .guardian .ribbon .num{
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.18);font-weight:700;border:1px solid rgba(255,255,255,.4);
+    font-style:italic;
+  }
+  .guardian .ribbon h3{margin:0;font-size:20px;letter-spacing:.02em;font-weight:700;}
+  .guardian .ribbon .th-role{font-family:var(--serif-th);font-size:13px;color:#FFE3E4;display:block;}
+  .guardian .body{padding:22px 22px 0;}
+  .guardian .seal{height:120px;display:flex;align-items:center;justify-content:center;
+    background:var(--grey-50);border-bottom:1px solid var(--grey-200);margin:0 -22px 18px;}
+  .guardian .quote{
+    font-style:italic;color:var(--red-deep);font-size:16px;
+    border-left:3px solid var(--red-soft);padding:4px 0 4px 14px;margin:0 0 14px;
+  }
+  .guardian .quote .th{display:block;font-family:var(--serif-th);color:var(--grey-700);font-size:14px;margin-top:4px;}
+  .guardian .desc{color:var(--grey-700);font-size:15.5px;margin:0 0 14px;}
+  .guardian .secret{
+    background:var(--red-tint);border:1px solid #F2D7D9;border-radius:4px;
+    padding:12px 14px;font-size:14.5px;color:var(--red-deep);
+  }
+  .guardian .secret b{display:block;letter-spacing:.05em;font-size:12px;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+
+  /* ---------- Variables comparison table ---------- */
+  .table-frame{
+    border:1px solid var(--grey-300);background:#fff;border-radius:6px;overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  table.vars{width:100%;border-collapse:collapse;font-size:15.5px;}
+  table.vars thead th{
+    background:linear-gradient(180deg,var(--red-deep),var(--red));color:#fff;
+    text-align:left;padding:14px 16px;font-weight:700;letter-spacing:.03em;
+    border-right:1px solid rgba(255,255,255,.18);
+  }
+  table.vars thead th:last-child{border-right:0;}
+  table.vars tbody td{
+    padding:14px 16px;border-bottom:1px solid var(--grey-200);border-right:1px solid var(--grey-200);
+    vertical-align:top;
+  }
+  table.vars tbody td:last-child{border-right:0;}
+  table.vars tbody tr:nth-child(even) td{background:var(--grey-50);}
+  table.vars tbody tr:last-child td{border-bottom:0;}
+  table.vars .role{font-weight:700;color:var(--red-deep);}
+  table.vars .th{font-family:var(--serif-th);color:var(--grey-700);font-size:14px;display:block;margin-top:2px;}
+  table.vars .en-term{font-style:italic;color:var(--grey-900);}
+  table.vars .icon-cell{text-align:center;font-size:22px;}
+
+  /* ---------- Experiment smart art ---------- */
+  .lab{
+    background:#fff;border:1px solid var(--grey-200);border-radius:6px;padding:28px;
+  }
+  .lab-title{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    border-bottom:2px solid var(--red);padding-bottom:14px;margin-bottom:22px;
+  }
+  .lab-title h3{margin:0;font-size:22px;color:var(--red-deep);}
+  .lab-title .th{font-family:var(--serif-th);font-size:14px;color:var(--grey-700);}
+  .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .tank{
+    border:1px solid var(--grey-300);border-radius:6px;padding:18px;background:var(--grey-50);
+    text-align:center;position:relative;
+  }
+  .tank .label{
+    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:var(--red-deep);color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:.08em;
+  }
+  .tank.experimental .label{background:var(--red);}
+  .tank.control .label{background:#5A5A5A;}
+  .tank svg{width:100%;height:auto;max-width:280px;}
+  .tank h4{margin:14px 0 4px;font-size:18px;color:var(--grey-900);}
+  .tank .th{font-family:var(--serif-th);font-size:13px;color:var(--grey-700);margin-bottom:8px;}
+  .tank .notes{font-size:13.5px;color:var(--grey-700);text-align:left;margin-top:10px;background:#fff;border:1px dashed var(--grey-300);padding:10px 12px;border-radius:4px;}
+  .tank .notes li{margin:4px 0;}
+  .tank .notes ul{margin:0;padding-left:18px;}
+
+  .compare-arrow{
+    text-align:center;color:var(--red);font-style:italic;margin:10px 0;
+    font-size:14px;letter-spacing:.18em;text-transform:uppercase;
+  }
+
+  /* ---------- Chart ---------- */
+  .chart-block{
+    background:#fff;border:1px solid var(--grey-200);border-radius:6px;padding:28px;margin-top:24px;
+  }
+  .chart-block h3{margin:0 0 4px;font-size:20px;color:var(--red-deep);}
+  .chart-block .th{font-family:var(--serif-th);font-size:13px;color:var(--grey-700);margin-bottom:18px;display:block;}
+  .chart-legend{display:flex;gap:18px;justify-content:center;margin-top:14px;font-size:14px;color:var(--grey-700);flex-wrap:wrap;}
+  .chart-legend span{display:inline-flex;align-items:center;gap:8px;}
+  .chart-legend i{width:14px;height:14px;border-radius:2px;display:inline-block;}
+  .takeaway{
+    margin-top:18px;background:var(--red-tint);border-left:4px solid var(--red);
+    padding:12px 16px;font-size:14.5px;color:var(--red-deep);border-radius:0 4px 4px 0;
+  }
+  .takeaway b{font-variant:small-caps;letter-spacing:.08em;}
+
+  /* ---------- Memory trick ---------- */
+  .trick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .trick{
+    border:1px solid var(--grey-200);background:#fff;border-radius:6px;
+    padding:24px;text-align:center;position:relative;
+  }
+  .trick .badge{
+    width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+    background:linear-gradient(135deg,var(--red-deep),var(--red));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:700;font-style:italic;font-family:var(--serif);
+    box-shadow:0 6px 16px -6px rgba(123,17,19,.5);
+  }
+  .trick h4{margin:0 0 6px;font-size:18px;color:var(--grey-900);}
+  .trick .en{font-style:italic;color:var(--red-deep);font-size:15px;margin-bottom:6px;}
+  .trick .th{font-family:var(--serif-th);font-size:14px;color:var(--grey-700);}
+
+  /* ---------- Golden rule + Som Tum ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+  .panel{
+    background:#fff;border:1px solid var(--grey-200);border-radius:6px;padding:26px;
+  }
+  .panel h3{margin:0 0 4px;font-size:22px;color:var(--red-deep);}
+  .panel .th-h{font-family:var(--serif-th);font-size:14px;color:var(--grey-700);display:block;margin-bottom:14px;}
+  .rule-row{
+    display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--grey-200);
+  }
+  .rule-row:last-child{border-bottom:0;}
+  .rule-row .tag{
+    background:var(--red-deep);color:#fff;padding:6px 10px;border-radius:4px;text-align:center;
+    font-size:13px;letter-spacing:.05em;font-weight:700;
+  }
+  .rule-row .tag .th{font-family:var(--serif-th);display:block;font-size:11px;font-weight:500;margin-top:2px;color:#FFE3E4;}
+  .rule-row .desc b{color:var(--grey-900);}
+  .rule-row .desc .th{font-family:var(--serif-th);color:var(--grey-700);font-size:14px;display:block;margin-top:2px;}
+
+  .somtum-art{display:flex;justify-content:center;margin:10px 0 18px;}
+  .somtum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;}
+  .somtum-card{
+    border:1px solid var(--grey-200);border-radius:6px;padding:14px;background:var(--grey-50);text-align:center;
+  }
+  .somtum-card .role{font-size:11px;letter-spacing:.1em;color:var(--red);font-weight:700;text-transform:uppercase;}
+  .somtum-card .val{font-size:15px;color:var(--grey-900);margin-top:4px;font-weight:600;}
+  .somtum-card .th{font-family:var(--serif-th);font-size:12.5px;color:var(--grey-700);margin-top:2px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:linear-gradient(135deg,var(--red-deep),var(--red));
+    color:#FFE3E4;padding:36px 0;text-align:center;
+  }
+  footer .seal{font-variant:small-caps;letter-spacing:.2em;font-size:14px;margin-bottom:8px;color:#FFD2B0;}
+  footer p{margin:0;font-size:15px;color:#FFE3E4;}
+  footer .th{font-family:var(--serif-th);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;text-align:center;}
+    .hero-art{order:-1;}
+    .guardians{grid-template-columns:1fr;}
+    .lab-grid{grid-template-columns:1fr;}
+    .trick-grid{grid-template-columns:1fr;}
+    .two-col{grid-template-columns:1fr;}
+    .somtum-grid{grid-template-columns:1fr;}
+    .section-title{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Grade 7 · Bilingual Science · วิทยาศาสตร์ตอนป.ต้น</span>
+      <h1>The Three Guardians <span class="accent">of Research</span></h1>
+      <p class="subtitle">A vivid story about <b>Meena</b> and her super-powered <b>Euglena</b> — and how Independent, Dependent &amp; Controlled Variables make every experiment fair.</p>
+      <p class="thai-sub">ตัวแปรอิสระ · ตัวแปรตาม · ตัวแปรควบคุม — เรียนรู้ผ่านนิทานวิทยาศาสตร์ของนักเรียนชั้น ม.๑</p>
+      <div class="hero-meta">
+        <div><b>Topic</b>Variables in Scientific Research</div>
+        <div><b>Story</b>Meena &amp; the Euglena Tanks</div>
+        <div><b>Goal</b>Identify IV · DV · CV</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <!-- Hero illustration: Meena in lab with Euglena tank -->
+      <svg viewBox="0 0 320 320" width="320" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Meena with Euglena tank">
+        <defs>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFD2B0" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#FFD2B0" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="tank" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#9BD4E0"/>
+            <stop offset="100%" stop-color="#3E8E9A"/>
+          </linearGradient>
+          <linearGradient id="labcoat" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#E8E8E8"/>
+          </linearGradient>
+        </defs>
+        <circle cx="160" cy="160" r="150" fill="url(#halo)"/>
+        <!-- decorative sparkles -->
+        <g fill="#FFD2B0" opacity=".8">
+          <circle cx="50" cy="80" r="2"/><circle cx="270" cy="70" r="2.5"/>
+          <circle cx="40" cy="220" r="2"/><circle cx="280" cy="240" r="2"/>
+          <path d="M60 160 l3 -3 l3 3 l-3 3 z"/>
+          <path d="M255 160 l3 -3 l3 3 l-3 3 z"/>
+        </g>
+        <!-- Meena -->
+        <g>
+          <!-- hair back -->
+          <path d="M150 70 q-32 -6 -38 22 q-4 22 8 38 q-2 -22 6 -28 q4 12 18 16 q-4 -16 4 -22 q12 8 12 24 q4 -10 2 -28 q-4 -20 -22 -22 q-2 0 0 0 z" fill="#2E1B10"/>
+          <!-- face -->
+          <ellipse cx="160" cy="100" rx="26" ry="28" fill="#F2C9A0"/>
+          <!-- hair front -->
+          <path d="M134 86 q14 -16 36 -6 q4 2 8 8 q-12 -6 -22 0 q-10 4 -22 -2 z" fill="#2E1B10"/>
+          <!-- eyes -->
+          <circle cx="151" cy="100" r="2.4" fill="#1A1A1A"/>
+          <circle cx="170" cy="100" r="2.4" fill="#1A1A1A"/>
+          <!-- smile -->
+          <path d="M152 112 q8 6 16 0" stroke="#7B1113" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <!-- cheeks -->
+          <circle cx="146" cy="110" r="3" fill="#E89B9F" opacity=".6"/>
+          <circle cx="174" cy="110" r="3" fill="#E89B9F" opacity=".6"/>
+          <!-- body / lab coat -->
+          <path d="M118 150 q42 -18 84 0 l8 70 q-50 18 -100 0 z" fill="url(#labcoat)" stroke="#CFCFCF" stroke-width="1"/>
+          <!-- collar -->
+          <path d="M150 140 l10 16 l10 -16" fill="none" stroke="#B5B5B5" stroke-width="1.4"/>
+          <!-- red tie / accent -->
+          <path d="M158 156 l4 0 l-2 22 z" fill="#A51C1F"/>
+          <!-- arms holding tank -->
+          <path d="M118 156 q-10 26 -4 50" fill="none" stroke="#F2C9A0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M202 156 q10 26 4 50" fill="none" stroke="#F2C9A0" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <!-- Euglena tank -->
+        <g transform="translate(118 188)">
+          <rect x="0" y="0" width="84" height="70" rx="6" fill="url(#tank)" stroke="#1F5C66" stroke-width="1.6"/>
+          <rect x="0" y="0" width="84" height="10" fill="#1F5C66" opacity=".7"/>
+          <!-- Euglena cells -->
+          <g fill="#B7E4A0" stroke="#3E7A2E" stroke-width=".8">
+            <ellipse cx="18" cy="30" rx="5" ry="3" transform="rotate(-20 18 30)"/>
+            <ellipse cx="40" cy="22" rx="5" ry="3" transform="rotate(15 40 22)"/>
+            <ellipse cx="62" cy="34" rx="5" ry="3" transform="rotate(-30 62 34)"/>
+            <ellipse cx="28" cy="48" rx="5" ry="3" transform="rotate(40 28 48)"/>
+            <ellipse cx="56" cy="54" rx="5" ry="3" transform="rotate(-10 56 54)"/>
+            <ellipse cx="70" cy="20" rx="4" ry="2.5" transform="rotate(25 70 20)"/>
+          </g>
+          <!-- flagella -->
+          <g stroke="#B7E4A0" stroke-width=".8" fill="none">
+            <path d="M22 28 q4 -8 0 -14"/>
+            <path d="M44 20 q4 -8 0 -14"/>
+            <path d="M66 32 q4 -8 0 -14"/>
+          </g>
+        </g>
+        <!-- glow -->
+        <g opacity=".7">
+          <circle cx="160" cy="220" r="60" fill="#FFD2B0" opacity=".15"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STORY INTRO ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">PROLOGUE · บทนำ</div>
+      <h2 class="section-title">A Curious Young Scientist<span class="th">นักวิทยาศาสตร์ตัวน้อยผู้อยากรู้อยากเห็น</span></h2>
+    </div>
+
+    <div class="story">
+      <p><span class="drop">O</span>nce upon a time, in a bright green science lab, a curious young scientist named <b>Meena</b> wanted to grow the ultimate, super-powered <b>Euglena</b> — a tiny, green microalgae — to help make clean biofuel for her town.</p>
+      <p>But Meena had a big problem: she didn't know how to set up her experiment <i>fairly</i>. That's when the <b style="color:var(--red-deep)">Three Guardians of Research</b> appeared to help her — each one guarding a single rule that every true scientist must obey.</p>
+      <p class="th" style="color:var(--grey-700);font-size:15px;margin-top:14px;border-top:1px dashed var(--grey-300);padding-top:12px;">
+        วันหนึ่งในห้องแลปสีเขียวสดใส มีนักวิทยาศาสตร์ตัวน้อยชื่อ <b>มีนา</b> ต้องการเพาะเลี้ยง <b>ยูกลีนา</b> สีเขียวเพื่อผลิตเชื้อเพลิงชีวภาพ แต่เธอไม่ทราบว่าจะตั้งค่าการทดลองอย่างไรให้ยุติธรรม จนกระทั่ง <b>ผู้พิทักษ์แห่งการวิจัยทั้งสาม</b> ปรากฏขึ้นมาช่วยเหลือ
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THREE GUARDIANS ============ -->
+<section style="background:var(--grey-50);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">CHAPTER I · บทที่ ๑</div>
+      <h2 class="section-title">The Three Guardians of Research<span class="th">ผู้พิทักษ์แห่งการวิจัยทั้งสาม</span></h2>
+      <p class="section-kicker">Each Guardian protects one rule of a fair experiment. Learn their secrets, and you can run any investigation like a true scientist. <span class="th" style="display:block;margin-top:4px;color:var(--grey-500);">ผู้พิทักษ์แต่ละตนคอยรักษากฎหนึ่งของการทดลองที่ยุติธรรม</span></p>
+    </div>
+
+    <div class="guardians">
+
+      <!-- Guardian 1: IV -->
+      <div class="guardian">
+        <div class="ribbon">
+          <div class="num">I</div>
+          <div>
+            <h3>The Master</h3>
+            <span class="th-role">Independent Variable · ตัวแปรอิสระ</span>
+          </div>
+        </div>
+        <div class="seal">
+          <!-- Master icon: hand changing light -->
+          <svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="54" fill="#FBEDED" stroke="#A51C1F" stroke-width="1.5"/>
+            <!-- sun (left) -->
+            <g transform="translate(35 55)">
+              <circle r="10" fill="#FFB85C"/>
+              <g stroke="#FFB85C" stroke-width="2" stroke-linecap="round">
+                <line x1="0" y1="-16" x2="0" y2="-13"/>
+                <line x1="0" y1="13" x2="0" y2="16"/>
+                <line x1="-16" y1="0" x2="-13" y2="0"/>
+                <line x1="13" y1="0" x2="16" y2="0"/>
+              </g>
+            </g>
+            <!-- arrow -->
+            <path d="M50 55 L78 55" stroke="#A51C1F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M74 50 L80 55 L74 60" stroke="#A51C1F" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- blue bulb (right) -->
+            <g transform="translate(88 55)">
+              <circle r="10" fill="#5BA3E0"/>
+              <g stroke="#5BA3E0" stroke-width="2" stroke-linecap="round">
+                <line x1="0" y1="-16" x2="0" y2="-13"/>
+                <line x1="0" y1="13" x2="0" y2="16"/>
+                <line x1="-16" y1="0" x2="-13" y2="0"/>
+                <line x1="13" y1="0" x2="16" y2="0"/>
+              </g>
+            </g>
+            <text x="60" y="100" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#7B1113" font-style="italic">"I change"</text>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="quote">"I am the Independent Variable. Remember my secret: <b>I change</b>."
+            <span class="th">ข้าคือตัวแปรอิสระ — ข้าเป็นผู้เปลี่ยน</span>
+          </p>
+          <p class="desc">In any great story, one character makes a choice that changes everything. In science, this is the <b>one single factor</b> <i>you</i> decide to change to see what happens.</p>
+          <p class="desc"><b>Meena's choice:</b> She set up one tank under <b>Blue Light</b> and another under <b>Normal Sunlight</b>.</p>
+          <div class="secret">
+            <b>The Secret</b>
+            Because Meena <i>personally changed</i> the light color, the <b>Type of Light</b> is her Independent Variable.
+          </div>
+        </div>
+      </div>
+
+      <!-- Guardian 2: DV -->
+      <div class="guardian">
+        <div class="ribbon">
+          <div class="num">D</div>
+          <div>
+            <h3>The Messenger</h3>
+            <span class="th-role">Dependent Variable · ตัวแปรตาม</span>
+          </div>
+        </div>
+        <div class="seal">
+          <!-- Messenger icon: notebook + magnifying glass -->
+          <svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="54" fill="#FBEDED" stroke="#A51C1F" stroke-width="1.5"/>
+            <!-- notebook -->
+            <g transform="translate(28 30)">
+              <rect x="0" y="0" width="42" height="56" rx="3" fill="#fff" stroke="#7B1113" stroke-width="1.5"/>
+              <rect x="0" y="0" width="8" height="56" fill="#A51C1F"/>
+              <line x1="14" y1="14" x2="38" y2="14" stroke="#CFCFCF" stroke-width="1.4"/>
+              <line x1="14" y1="22" x2="38" y2="22" stroke="#CFCFCF" stroke-width="1.4"/>
+              <line x1="14" y1="30" x2="34" y2="30" stroke="#CFCFCF" stroke-width="1.4"/>
+              <line x1="14" y1="38" x2="38" y2="38" stroke="#CFCFCF" stroke-width="1.4"/>
+              <line x1="14" y1="46" x2="30" y2="46" stroke="#CFCFCF" stroke-width="1.4"/>
+            </g>
+            <!-- magnifying glass -->
+            <g transform="translate(74 60)">
+              <circle r="14" fill="none" stroke="#7B1113" stroke-width="3"/>
+              <circle r="11" fill="#FFD2B0" opacity=".25"/>
+              <line x1="10" y1="10" x2="20" y2="20" stroke="#7B1113" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- tiny Euglena inside -->
+              <ellipse cx="-2" cy="-1" rx="4" ry="2.4" fill="#B7E4A0" stroke="#3E7A2E" stroke-width=".6"/>
+            </g>
+            <text x="60" y="100" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#7B1113" font-style="italic">"Data"</text>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="quote">"I am the Dependent Variable. My secret is <b>Data</b>."
+            <span class="th">ข้าคือตัวแปรตาม — ข้าคือข้อมูลที่วัดได้</span>
+          </p>
+          <p class="desc">The Dependent Variable is completely <b>dependent</b> on what the Master does. It is the reaction, the result, the <b>data you measure</b> at the end of the story.</p>
+          <p class="desc"><b>Meena's measurement:</b> Every afternoon she used a microscope to count how many Euglena cells were growing.</p>
+          <div class="secret">
+            <b>The Secret</b>
+            Because the <b>Number of Euglena cells</b> was the data she recorded, it is her Dependent Variable.
+          </div>
+        </div>
+      </div>
+
+      <!-- Guardian 3: CV -->
+      <div class="guardian">
+        <div class="ribbon">
+          <div class="num">C</div>
+          <div>
+            <h3>The Peacekeeper</h3>
+            <span class="th-role">Controlled Variable · ตัวแปรควบคุม</span>
+          </div>
+        </div>
+        <div class="seal">
+          <!-- Peacekeeper: shield + locks -->
+          <svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="54" fill="#FBEDED" stroke="#A51C1F" stroke-width="1.5"/>
+            <!-- shield -->
+            <path d="M60 28 L84 36 V58 Q84 80 60 90 Q36 80 36 58 V36 Z" fill="#fff" stroke="#7B1113" stroke-width="2"/>
+            <!-- equal sign on shield -->
+            <line x1="50" y1="56" x2="70" y2="56" stroke="#A51C1F" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="64" x2="70" y2="64" stroke="#A51C1F" stroke-width="3" stroke-linecap="round"/>
+            <!-- small lock icons -->
+            <g transform="translate(22 70)">
+              <rect x="0" y="6" width="14" height="10" rx="1.5" fill="#7B1113"/>
+              <path d="M3 6 V3 a4 4 0 0 1 8 0 V6" fill="none" stroke="#7B1113" stroke-width="1.6"/>
+            </g>
+            <g transform="translate(86 70)">
+              <rect x="0" y="6" width="14" height="10" rx="1.5" fill="#7B1113"/>
+              <path d="M3 6 V3 a4 4 0 0 1 8 0 V6" fill="none" stroke="#7B1113" stroke-width="1.6"/>
+            </g>
+            <text x="60" y="108" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#7B1113" font-style="italic">"Constant"</text>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="quote">"I am the Controlled Variable. My secret is <b>Constant</b>."
+            <span class="th">ข้าคือตัวแปรควบคุม — ข้ารักษาให้คงที่</span>
+          </p>
+          <p class="desc">The Peacekeeper warned Meena: <i>"If you change too many things at once, chaos will follow, and your experiment won't be fair!"</i> Everything else had to stay <b>exactly the same</b>.</p>
+          <p class="desc"><b>Meena's rules:</b> Both tanks got the same amount of water, the same temperature (<b>24&deg;C</b>), and the same nutrients.</p>
+          <div class="secret">
+            <b>The Secret</b>
+            Because <b>Water volume, Temperature &amp; Nutrients</b> were kept perfectly constant, they are her Controlled Variables.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ VARIABLES TABLE ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">CHAPTER II · บทที่ ๒</div>
+      <h2 class="section-title">The Variables Map<span class="th">ตารางสรุปตัวแปรทั้งสาม</span></h2>
+      <p class="section-kicker">A side-by-side summary of the three Guardians — what each one <i>does</i>, what Meena <i>chose</i>, and the question you should always ask to recognise it.</p>
+    </div>
+
+    <div class="table-frame">
+      <table class="vars">
+        <thead>
+          <tr>
+            <th style="width:18%">Variable</th>
+            <th style="width:14%">Role</th>
+            <th style="width:22%">The Question</th>
+            <th style="width:24%">Meena's Choice</th>
+            <th>Why it matters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="role">Independent</span>
+              <span class="th">ตัวแปรอิสระ</span>
+            </td>
+            <td class="icon-cell">🔄</td>
+            <td><span class="en-term">What did <b>I</b> change?</span></td>
+            <td>Type of Light<br><span style="color:var(--grey-500);font-size:13px;">Blue vs. Sunlight</span></td>
+            <td>The single trigger you manipulate — only <b>one</b> IV per fair experiment.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="role">Dependent</span>
+              <span class="th">ตัวแปรตาม</span>
+            </td>
+            <td class="icon-cell">📏</td>
+            <td><span class="en-term">What <b>data</b> do I measure?</span></td>
+            <td>Number of Euglena cells<br><span style="color:var(--grey-500);font-size:13px;">counted under microscope</span></td>
+            <td>The result that <i>depends</i> on the IV — it answers your research question.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="role">Controlled</span>
+              <span class="th">ตัวแปรควบคุม</span>
+            </td>
+            <td class="icon-cell">🔒</td>
+            <td><span class="en-term">What must stay <b>constant</b>?</span></td>
+            <td>Water · 24&deg;C · Nutrients<br><span style="color:var(--grey-500);font-size:13px;">kept identical for both tanks</span></td>
+            <td>Keeps the test fair — so any difference in results can only come from the IV.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIMENT SMART ART ============ -->
+<section style="background:var(--grey-50);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">CHAPTER III · บทที่ ๓</div>
+      <h2 class="section-title">Inside Meena's Lab<span class="th">ภายในห้องแลปของมีนา</span></h2>
+      <p class="section-kicker">Two identical tanks — one condition changed, one result measured, everything else locked. This is the architecture of a fair experiment.</p>
+    </div>
+
+    <div class="lab">
+      <div class="lab-title">
+        <h3>The Two-Tank Setup</h3>
+        <span class="th">การตั้งค่าถังทดลองทั้งสองใบ</span>
+      </div>
+
+      <div class="lab-grid">
+
+        <!-- Control tank -->
+        <div class="tank control">
+          <span class="label">CONTROL GROUP · กลุ่มควบคุม</span>
+          <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sunlight -->
+            <g>
+              <circle cx="200" cy="34" r="18" fill="#FFC85C"/>
+              <g stroke="#FFC85C" stroke-width="2.4" stroke-linecap="round">
+                <line x1="200" y1="8" x2="200" y2="2"/>
+                <line x1="200" y1="66" x2="200" y2="60"/>
+                <line x1="174" y1="34" x2="168" y2="34"/>
+                <line x1="226" y1="34" x2="232" y2="34"/>
+                <line x1="182" y1="16" x2="178" y2="12"/>
+                <line x1="218" y1="16" x2="222" y2="12"/>
+                <line x1="182" y1="52" x2="178" y2="56"/>
+                <line x1="218" y1="52" x2="222" y2="56"/>
+              </g>
+              <!-- light rays -->
+              <g stroke="#FFD98A" stroke-width="2" stroke-linecap="round" opacity=".8">
+                <line x1="190" y1="50" x2="120" y2="100"/>
+                <line x1="200" y1="54" x2="150" y2="110"/>
+                <line x1="210" y1="50" x2="180" y2="100"/>
+              </g>
+            </g>
+            <!-- Tank -->
+            <rect x="50" y="80" width="160" height="100" rx="4" fill="#9BD4E0" stroke="#1F5C66" stroke-width="2"/>
+            <rect x="50" y="80" width="160" height="14" fill="#1F5C66"/>
+            <rect x="50" y="176" width="160" height="6" fill="#1F5C66"/>
+            <!-- water line -->
+            <line x1="54" y1="96" x2="206" y2="96" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <!-- Euglena cells -->
+            <g fill="#B7E4A0" stroke="#3E7A2E" stroke-width=".8">
+              <ellipse cx="80" cy="120" rx="6" ry="3.5" transform="rotate(-20 80 120)"/>
+              <ellipse cx="110" cy="140" rx="6" ry="3.5" transform="rotate(15 110 140)"/>
+              <ellipse cx="140" cy="110" rx="6" ry="3.5" transform="rotate(-30 140 110)"/>
+              <ellipse cx="170" cy="150" rx="6" ry="3.5" transform="rotate(40 170 150)"/>
+              <ellipse cx="190" cy="125" rx="5" ry="3" transform="rotate(-10 190 125)"/>
+            </g>
+            <!-- flagella -->
+            <g stroke="#B7E4A0" stroke-width="1" fill="none">
+              <path d="M86 117 q4 -10 -2 -16"/>
+              <path d="M116 137 q4 -10 -2 -16"/>
+              <path d="M146 107 q4 -10 -2 -16"/>
+            </g>
+            <!-- label -->
+            <text x="130" y="196" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#1A1A1A" font-style="italic">Normal Sunlight · แสงแดดปกติ</text>
+          </svg>
+          <h4>Baseline Behavior</h4>
+          <div class="th">พฤติกรรมปกติ — เกณฑ์เปรียบเทียบ</div>
+          <div class="notes">
+            <ul>
+              <li><b>Light:</b> Natural sunlight</li>
+              <li><b>Water:</b> 500 mL (same)</li>
+              <li><b>Temp:</b> 24&deg;C (same)</li>
+              <li><b>Nutrients:</b> 5 drops (same)</li>
+              <li><b>Measured:</b> Euglena cell count / day</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Experimental tank -->
+        <div class="tank experimental">
+          <span class="label">EXPERIMENTAL GROUP · กลุ่มทดลอง</span>
+          <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Blue lamp -->
+            <g>
+              <rect x="180" y="10" width="40" height="6" fill="#444"/>
+              <path d="M180 16 L220 16 L214 34 L186 34 Z" fill="#5BA3E0"/>
+              <!-- light cone -->
+              <path d="M186 34 L120 90 L200 90 L214 34 Z" fill="#5BA3E0" opacity=".35"/>
+              <g stroke="#9BD4F0" stroke-width="2" stroke-linecap="round" opacity=".8">
+                <line x1="190" y1="34" x2="130" y2="92"/>
+                <line x1="200" y1="34" x2="160" y2="92"/>
+                <line x1="210" y1="34" x2="190" y2="92"/>
+              </g>
+            </g>
+            <!-- Tank -->
+            <rect x="50" y="80" width="160" height="100" rx="4" fill="#9BD4E0" stroke="#1F5C66" stroke-width="2"/>
+            <rect x="50" y="80" width="160" height="14" fill="#1F5C66"/>
+            <rect x="50" y="176" width="160" height="6" fill="#1F5C66"/>
+            <line x1="54" y1="96" x2="206" y2="96" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <!-- MORE Euglena cells (blue light = more growth) -->
+            <g fill="#B7E4A0" stroke="#3E7A2E" stroke-width=".8">
+              <ellipse cx="70" cy="110" rx="6" ry="3.5" transform="rotate(-20 70 110)"/>
+              <ellipse cx="90" cy="130" rx="6" ry="3.5" transform="rotate(15 90 130)"/>
+              <ellipse cx="110" cy="105" rx="6" ry="3.5" transform="rotate(-30 110 105)"/>
+              <ellipse cx="130" cy="135" rx="6" ry="3.5" transform="rotate(40 130 135)"/>
+              <ellipse cx="150" cy="115" rx="6" ry="3.5" transform="rotate(-10 150 115)"/>
+              <ellipse cx="170" cy="140" rx="6" ry="3.5" transform="rotate(25 170 140)"/>
+              <ellipse cx="190" cy="120" rx="6" ry="3.5" transform="rotate(-15 190 120)"/>
+              <ellipse cx="80" cy="155" rx="5" ry="3" transform="rotate(50 80 155)"/>
+              <ellipse cx="115" cy="160" rx="5" ry="3" transform="rotate(-25 115 160)"/>
+              <ellipse cx="160" cy="160" rx="5" ry="3" transform="rotate(10 160 160)"/>
+              <ellipse cx="195" cy="155" rx="5" ry="3" transform="rotate(-40 195 155)"/>
+            </g>
+            <g stroke="#B7E4A0" stroke-width="1" fill="none">
+              <path d="M76 107 q4 -10 -2 -16"/>
+              <path d="M96 127 q4 -10 -2 -16"/>
+              <path d="M116 102 q4 -10 -2 -16"/>
+              <path d="M136 132 q4 -10 -2 -16"/>
+              <path d="M156 112 q4 -10 -2 -16"/>
+            </g>
+            <text x="130" y="196" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#1A1A1A" font-style="italic">Blue Light · แสงสีฟ้า</text>
+          </svg>
+          <h4>The Treatment</h4>
+          <div class="th">กลุ่มที่ได้รับการทดลอง — เปลี่ยนแค่ปัจจัยเดียว</div>
+          <div class="notes">
+            <ul>
+              <li><b>Light:</b> <span style="color:var(--red-deep);font-weight:700;">Blue Light (changed!)</span></li>
+              <li><b>Water:</b> 500 mL (same)</li>
+              <li><b>Temp:</b> 24&deg;C (same)</li>
+              <li><b>Nutrients:</b> 5 drops (same)</li>
+              <li><b>Measured:</b> Euglena cell count / day</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="compare-arrow">— only ONE factor is different between the two tanks —</div>
+
+      <!-- Bar chart -->
+      <div class="chart-block">
+        <h3>Euglena Cell Count After 7 Days</h3>
+        <span class="th">จำนวนเซลล์ยูกลีนาหลัง ๗ วัน</span>
+
+        <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing Euglena growth">
+          <!-- axes -->
+          <line x1="80" y1="260" x2="680" y2="260" stroke="#3D3D3D" stroke-width="1.6"/>
+          <line x1="80" y1="40" x2="80" y2="260" stroke="#3D3D3D" stroke-width="1.6"/>
+
+          <!-- y grid + labels -->
+          <g font-family="Times New Roman" font-size="12" fill="#6E6E6E">
+            <line x1="80" y1="220" x2="680" y2="220" stroke="#E8E8E8" stroke-width="1"/>
+            <text x="72" y="224" text-anchor="end">25</text>
+            <line x1="80" y1="180" x2="680" y2="180" stroke="#E8E8E8" stroke-width="1"/>
+            <text x="72" y="184" text-anchor="end">50</text>
+            <line x1="80" y1="140" x2="680" y2="140" stroke="#E8E8E8" stroke-width="1"/>
+            <text x="72" y="144" text-anchor="end">75</text>
+            <line x1="80" y1="100" x2="680" y2="100" stroke="#E8E8E8" stroke-width="1"/>
+            <text x="72" y="104" text-anchor="end">100</text>
+            <line x1="80" y1="60" x2="680" y2="60" stroke="#E8E8E8" stroke-width="1"/>
+            <text x="72" y="64" text-anchor="end">125</text>
+            <text x="72" y="264" text-anchor="end">0</text>
+          </g>
+
+          <!-- y axis title -->
+          <text x="28" y="155" font-family="Times New Roman" font-size="13" fill="#3D3D3D" transform="rotate(-90 28 155)" text-anchor="middle">Number of Euglena cells (×10³)</text>
+
+          <!-- Bars: Control vs Experimental, 4 days each -->
+          <!-- Day 1 -->
+          <g>
+            <rect x="120" y="236" width="40" height="24" fill="#8A8A8A"/>
+            <rect x="170" y="220" width="40" height="40" fill="#A51C1F"/>
+            <text x="165" y="278" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#3D3D3D">Day 1</text>
+            <text x="140" y="230" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff">15</text>
+            <text x="190" y="214" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff">25</text>
+          </g>
+          <!-- Day 2 -->
+          <g>
+            <rect x="245" y="216" width="40" height="44" fill="#8A8A8A"/>
+            <rect x="295" y="180" width="40" height="80" fill="#A51C1F"/>
+            <text x="290" y="278" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#3D3D3D">Day 3</text>
+            <text x="265" y="210" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff">28</text>
+            <text x="315" y="174" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff">50</text>
+          </g>
+          <!-- Day 3 -->
+          <g>
+            <rect x="370" y="196" width="40" height="64" fill="#8A8A8A"/>
+            <rect x="420" y="140" width="40" height="120" fill="#A51C1F"/>
+            <text x="415" y="278" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#3D3D3D">Day 5</text>
+            <text x="390" y="190" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff">40</text>
+            <text x="440" y="134" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff">75</text>
+          </g>
+          <!-- Day 4 -->
+          <g>
+            <rect x="495" y="180" width="40" height="80" fill="#8A8A8A"/>
+            <rect x="545" y="92" width="40" height="168" fill="#A51C1F"/>
+            <text x="540" y="278" text-anchor="middle" font-family="Times New Roman" font-size="12" fill="#3D3D3D">Day 7</text>
+            <text x="515" y="174" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff">50</text>
+            <text x="565" y="86" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff">105</text>
+          </g>
+
+          <!-- x axis title -->
+          <text x="380" y="300" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#3D3D3D" font-style="italic">Days of observation · วันที่สังเกต</text>
+
+          <!-- chart legend -->
+          <g font-family="Times New Roman" font-size="12" fill="#3D3D3D">
+            <rect x="540" y="32" width="14" height="14" fill="#8A8A8A"/>
+            <text x="560" y="44">Control (Sunlight)</text>
+            <rect x="540" y="52" width="14" height="14" fill="#A51C1F"/>
+            <text x="560" y="64">Experimental (Blue Light)</text>
+          </g>
+        </svg>
+
+        <div class="chart-legend">
+          <span><i style="background:#8A8A8A"></i>Control — กลุ่มควบคุม</span>
+          <span><i style="background:#A51C1F"></i>Experimental — กลุ่มทดลอง</span>
+        </div>
+
+        <div class="takeaway">
+          <b>Meena's conclusion:</b> Because every Controlled Variable was kept identical, the <i>only</i> possible cause of the higher cell count in the experimental tank is the <b>Blue Light</b>. The Independent Variable caused the change in the Dependent Variable. <span class="th" style="display:block;margin-top:6px;font-family:var(--serif-th);">เนื่องจากตัวแปรควบคุมคงที่เหมือนกันทุกประการ สาเหตุเดียวที่ทำให้เซลล์เพิ่มขึ้นคือแสงสีฟ้า</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEMORY TRICK ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">CHAPTER IV · บทที่ ๔</div>
+      <h2 class="section-title">The Memory Trick<span class="th">เคล็ดลับจำง่าย ๆ — I · D · C</span></h2>
+      <p class="section-kicker">Three letters, three secrets. Whisper them like a spell before every experiment.</p>
+    </div>
+
+    <div class="trick-grid">
+      <div class="trick">
+        <div class="badge">I</div>
+        <h4>Independent</h4>
+        <div class="en"><b>I</b> change!</div>
+        <div class="th">ตัวแปรอิสระ = สิ่งที่เราจัดให้ต่างกัน</div>
+      </div>
+      <div class="trick">
+        <div class="badge">D</div>
+        <h4>Dependent</h4>
+        <div class="en"><b>D</b>ata we measure!</div>
+        <div class="th">ตัวแปรตาม = ผลที่เราวัดได้</div>
+      </div>
+      <div class="trick">
+        <div class="badge">C</div>
+        <h4>Controlled</h4>
+        <div class="en"><b>C</b>onstant &amp; fair!</div>
+        <div class="th">ตัวแปรควบคุม = สิ่งที่ต้องคุมให้เหมือนกัน</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOLDEN RULE + SOM TUM ============ -->
+<section style="background:var(--grey-50);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">CHAPTER V · บทที่ ๕</div>
+      <h2 class="section-title">The Golden Rule &amp; a Thai Treat<span class="th">กฎทอง + ตัวอย่างส้มตำ</span></h2>
+      <p class="section-kicker">Bridge the English science terms with their Thai equivalents — and then practice with a classroom classic.</p>
+    </div>
+
+    <div class="two-col">
+
+      <!-- Golden rule -->
+      <div class="panel">
+        <h3>The Golden Rule of Variables</h3>
+        <span class="th-h">กฎทองของตัวแปร</span>
+
+        <div class="rule-row">
+          <div class="tag">CAUSE<div class="th">สาเหตุ</div></div>
+          <div class="desc">
+            <b>Independent Variable (ตัวแปรอิสระ)</b> — what the scientist changes first. It is the <i>trigger</i>.
+            <span class="th">สิ่งที่นักวิทยาศาสตร์เปลี่ยนก่อนเป็นอันดับแรก เป็น "ตัวกระตุ้น"</span>
+          </div>
+        </div>
+
+        <div class="rule-row">
+          <div class="tag">EFFECT<div class="th">ผลลัพธ์</div></div>
+          <div class="desc">
+            <b>Dependent Variable (ตัวแปรตาม)</b> — what reacts. It <i>depends</i> on the cause, and is the data you measure.
+            <span class="th">สิ่งที่เกิดปฏิกิริยา ขึ้นอยู่กับสาเหตุ เป็นข้อมูลที่เราวัด</span>
+          </div>
+        </div>
+
+        <div class="rule-row">
+          <div class="tag">CONSTANT<div class="th">คงที่</div></div>
+          <div class="desc">
+            <b>Controlled Variable (ตัวแปรควบคุม)</b> — the rules that must stay exactly the same so the experiment is fair.
+            <span class="th">กฎที่ต้องคงเดิมทุกประการเพื่อให้การทดลองยุติธรรม</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Som Tum example -->
+      <div class="panel">
+        <h3>The Spicy Som Tum Experiment</h3>
+        <span class="th-h">การทดลองส้มตำเผ็ดจัด ๆ</span>
+
+        <div class="somtum-art">
+          <svg viewBox="0 0 220 140" width="220" height="140" xmlns="http://www.w3.org/2000/svg">
+            <!-- plate -->
+            <ellipse cx="110" cy="100" rx="90" ry="28" fill="#E8E8E8" stroke="#8A8A8A" stroke-width="1.4"/>
+            <ellipse cx="110" cy="94" rx="86" ry="24" fill="#F8F4EC"/>
+            <!-- papaya shreds -->
+            <g stroke="#F2E2B0" stroke-width="2" stroke-linecap="round" opacity=".9">
+              <line x1="60" y1="90" x2="80" y2="86"/>
+              <line x1="70" y1="98" x2="92" y2="92"/>
+              <line x1="80" y1="84" x2="100" y2="80"/>
+              <line x1="120" y1="80" x2="140" y2="86"/>
+              <line x1="140" y1="92" x2="160" y2="88"/>
+              <line x1="100" y1="100" x2="120" y2="96"/>
+            </g>
+            <!-- chilies -->
+            <g fill="#A51C1F" stroke="#7B1113" stroke-width="1">
+              <path d="M85 86 q4 -10 10 -4 q-2 8 -10 4 z"/>
+              <path d="M120 84 q4 -10 10 -4 q-2 8 -10 4 z"/>
+              <path d="M150 90 q4 -10 10 -4 q-2 8 -10 4 z"/>
+            </g>
+            <!-- peanuts -->
+            <g fill="#C9A06B">
+              <circle cx="95" cy="98" r="3"/>
+              <circle cx="125" cy="100" r="3"/>
+              <circle cx="140" cy="96" r="3"/>
+            </g>
+            <!-- spice indicator -->
+            <g>
+              <text x="110" y="40" text-anchor="middle" font-family="Times New Roman" font-size="16" fill="#7B1113" font-style="italic">เผ็ด! Spicy!</text>
+              <g fill="#A51C1F">
+                <path d="M85 50 l3 -8 l3 8 l8 -2 l-6 6 l6 6 l-8 -2 l-3 8 l-3 -8 l-8 2 l6 -6 l-6 -6 z" transform="scale(.5) translate(85 50)"/>
+              </g>
+            </g>
+            <!-- glass of water -->
+            <g transform="translate(178 76)">
+              <path d="M0 0 L20 0 L18 30 L2 30 Z" fill="#BFE3F0" stroke="#5A93A8" stroke-width="1"/>
+              <line x1="3" y1="8" x2="17" y2="8" stroke="#fff" stroke-width="1" opacity=".6"/>
+            </g>
+          </svg>
+        </div>
+
+        <p style="font-size:15px;color:var(--grey-700);margin:0 0 14px;">
+          If students test how the number of chilies affects how much water a person drinks:
+        </p>
+
+        <div class="somtum-grid">
+          <div class="somtum-card">
+            <div class="role">Cause · IV</div>
+            <div class="val">2 chilies vs. 10 chilies</div>
+            <div class="th">จำนวนพริกในส้มตำ</div>
+          </div>
+          <div class="somtum-card">
+            <div class="role">Effect · DV</div>
+            <div class="val">mL of water drunk</div>
+            <div class="th">ปริมาณน้ำที่ดื่ม</div>
+          </div>
+          <div class="somtum-card">
+            <div class="role">Constant · CV</div>
+            <div class="val">Same plate · same lime · same taster</div>
+            <div class="th">จาน มะนาว และผู้ชิมเดียวกัน</div>
+          </div>
+        </div>
+
+        <div class="takeaway" style="margin-top:16px;">
+          <b>Why this works for Grade 7:</b> The words <b>Cause → Outcome → Constant</b> connect scientific inquiry to everyday logic — perfect for bilingual Thai classrooms.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="seal">— Meena's Science Journal · บันทึกวิทยาศาสตร์ของมีนา —</div>
+    <p>Master the variables · master the experiment · become a true scientist.</p>
+    <p class="th" style="margin-top:6px;">เข้าใจตัวแปร · เข้าใจการทดลอง · เป็นนักวิทยาศาสตร์ตัวจริง</p>
+  </div>
+</footer>
+
+</body>
+</html>
